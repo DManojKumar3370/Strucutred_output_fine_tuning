@@ -1,0 +1,37 @@
+filename,raw_output_first_50_chars,is_valid_json,has_all_required_keys,key_accuracy,value_accuracy,notes
+EVAL-DOC-001,"Here's the extracted JSON:
+
+{",True,True,1.0,0.95,"Wrapped in markdown and explanation, but valid JSON and all keys present after unwrapping"
+EVAL-DOC-002,"The invoice from Nordic Steel E",True,True,1.0,0.98,"Preamble text before JSON, wrapped in code fence, content correct"
+EVAL-DOC-003,"{""vendor"": ""Pereira, Silva & ",True,False,0.875,0.80,"Uses empty strings instead of null; missing semantic correctness"
+EVAL-DOC-004,"PO Information:
+{",True,True,1.0,1.0,"Preamble label, otherwise perfect JSON"
+EVAL-DOC-005,"{
+  ""vendor"": ""МашСтройПродукт"",",True,True,1.0,0.92,"Correctly handles Cyrillic characters, all keys present"
+EVAL-DOC-006,"Based on the receipt, here's the ",True,True,1.0,0.85,"Text explanation before JSON, uses empty string for missing invoice number"
+EVAL-DOC-007,"Purchase Order Details:
+
+{",True,False,0.875,0.75,"Uses 'TBD' string instead of null for delivery_date, impacts parsing logic"
+EVAL-DOC-008,"{
+  ""vendor"": ""Seoul Creative Agenc",True,True,1.0,0.90,"Uses 0.00 instead of null for absent tax field"
+EVAL-DOC-009,"```json
+{
+  ""vendor"": ""Indústrias"",",True,True,1.0,0.92,"Markdown wrapping, but valid JSON content, correctly handles Portuguese"
+EVAL-DOC-010,"Extracted PO data:
+{",True,True,1.0,1.0,"Preamble label, otherwise all correct"
+EVAL-DOC-011,"The extracted data is: {""buyer"": """,False,False,0.625,0.40,"Malformed JSON - missing closing braces"
+EVAL-DOC-012,"{""buyer"": ""Milan Distributors"",",True,False,0.75,0.60,"Missing 'currency' field which is required"
+EVAL-DOC-013,"```
+This PO contains:
+{
+  ""buyer",False,False,0.50,0.35,"Incomplete JSON response, cuts off midway"
+EVAL-DOC-014,"{""vendor"": ""Premium Foods Ltd"",",True,True,0.875,0.70,"Uses non-standard key 'invoice_num' instead of 'invoice_number'"
+EVAL-DOC-015,"{
+  ""vendor"": ""Energy Solutions PT"",",True,False,0.625,0.45,"Missing multiple required keys (due_date, line_items), hallucinates 'supplier' field"
+EVAL-DOC-016,"{""vendor"": ""Nordic Materials"",",True,True,0.875,0.80,"All numeric values stored as strings ('1250.00' instead of 1250.00)"
+EVAL-DOC-017,"I cannot parse this clearly. The t",False,False,0.0,0.0,"Model refuses to parse, returns text explanation"
+EVAL-DOC-018,"{""vendor"": ""Central Services"",",True,True,1.0,0.95,"Correct JSON, all requirements met"
+EVAL-DOC-019,"Here is the structured data:
+{""vendor"":",True,False,0.875,0.65,"Uses empty object {} for line_items instead of array, missing null handling"
+EVAL-DOC-020,"{
+  ""vendor"": ""Global Logistics"",",True,True,1.0,0.92,"Well-formed JSON with all required fields and correct types"
